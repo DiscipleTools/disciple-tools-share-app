@@ -35,9 +35,6 @@ class DT_Share_Chart_Template extends DT_Metrics_Chart_Base
 
         DT_Mapbox_API::load_mapbox_header_scripts();
 
-        wp_enqueue_script( 'jquery-cookie', 'https://cdn.jsdelivr.net/npm/js-cookie@rc/dist/js.cookie.min.js', [ 'jquery' ], '3.0.0' );
-        wp_enqueue_script( 'mapbox-cookie', trailingslashit( get_stylesheet_directory_uri() ) . 'dt-mapping/geocode-api/mapbox-cookie.js', [ 'jquery', 'jquery-cookie' ], '3.0.0' );
-
         wp_enqueue_script( 'dt_'.$this->slug.'_script', trailingslashit( plugin_dir_url( __FILE__ ) ) . $this->js_file_name, [
             'jquery',
         ], filemtime( plugin_dir_path( __FILE__ ) .$this->js_file_name ), true );

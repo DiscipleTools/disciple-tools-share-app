@@ -20,8 +20,9 @@ add_action( 'dt_insert_report', function( $args ){
             'site_object_id' => $args['post_id'],
             'action' => $args['type'],
             'category' => $args['subtype'],
-            'lng' => $args['lng'] ?? '',
-            'lat' => $args['lat'] ?? '',
+            // Rounded to about 1 km so partner dashboards don't get exact share locations.
+            'lng' => isset( $args['lng'] ) && is_numeric( $args['lng'] ) ? round( (float) $args['lng'], 2 ) : '',
+            'lat' => isset( $args['lat'] ) && is_numeric( $args['lat'] ) ? round( (float) $args['lat'], 2 ) : '',
             'level' => $args['level'] ?? '',
             'label' => $args['label'] ?? '',
             'grid_id' => $args['grid_id'] ?? '',
