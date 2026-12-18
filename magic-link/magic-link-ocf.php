@@ -89,6 +89,7 @@ class DT_Share_Magic_Link extends DT_Magic_Url_Base
     public function dt_magic_url_base_allowed_css( $allowed_css ) {
         $allowed_css[] = 'share-app-css';
         $allowed_css[] = 'mapbox-gl-css';
+        $allowed_css[] = 'material-font-icons';
         return $allowed_css;
     }
 
@@ -125,35 +126,38 @@ class DT_Share_Magic_Link extends DT_Magic_Url_Base
     public function body(){
         DT_Mapbox_API::geocoder_scripts();
 
-        $link = site_url() . '/' . $this->parts['root'] . '/' . $this->parts['type'] . '/' . $this->parts['public_key'] . '/';
+        $base_link = site_url() . '/' . $this->parts['root'] . '/' . $this->parts['type'] . '/' . $this->parts['public_key'] . '/';
+        // Keep the query string (e.g. launcher_iframe=1 inside the Home Screen launcher).
+        $query = isset( $_SERVER['QUERY_STRING'] ) ? sanitize_text_field( wp_unslash( $_SERVER['QUERY_STRING'] ) ) : '';
+        $views = [
+            ''    => [
+                'label' => __( 'Share', 'disciple-tools-share-app' ),
+                'icon'  => 'mdi-account-plus-outline',
+            ],
+            'map' => [
+                'label' => __( 'My Map', 'disciple-tools-share-app' ),
+                'icon'  => 'mdi-map-outline',
+            ],
+        ];
+        $current_view = $this->parts['action'] ?? '';
         ?>
         <div id="custom-style"></div>
 
-        <!-- title -->
-        <div class="grid-x">
-            <div class="cell padding-1">
-                <button type="button" style="margin:1em;" data-open="offCanvasLeft"><i class="fi-list" style="font-size:2em;"></i></button>
-                <span class="loading-spinner" style="float:right;margin:10px;"></span><!-- javascript container -->
-            </div>
-        </div>
-
-        <!-- off canvas menus -->
-        <div class="off-canvas-wrapper">
-            <!-- Left Canvas -->
-            <div class="off-canvas position-left" id="offCanvasLeft" data-off-canvas data-transition="push">
-                <button class="close-button" aria-label="Close alert" type="button" data-close>
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <div class="grid-x grid-padding-x">
-                    <div class="cell center" style="padding-top: 1em;"><h2>Share App</h2></div>
-                    <div class="cell"><hr></div>
-                    <ul>
-                        <li><h2><a href="<?php echo esc_url( $link ) ?>">Share Home</a></h2></li>
-                        <li><h2><a href="<?php echo esc_url( $link . 'map' ) ?>">My Map</a></h2></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+        <!-- view switcher: plain links, no theme JavaScript needed -->
+        <nav class="share-app-tabs" aria-label="<?php esc_attr_e( 'Share App', 'disciple-tools-share-app' ); ?>">
+            <?php foreach ( $views as $view => $view_settings ) :
+                $view_link = $base_link . $view;
+                if ( !empty( $query ) ) {
+                    $view_link .= '?' . $query;
+                }
+                ?>
+                <a class="share-app-tab" href="<?php echo esc_url( $view_link ); ?>"<?php echo ( $current_view === $view ) ? ' aria-current="page"' : ''; ?>>
+                    <i class="mdi <?php echo esc_attr( $view_settings['icon'] ); ?>" aria-hidden="true"></i>
+                    <?php echo esc_html( $view_settings['label'] ); ?>
+                </a>
+            <?php endforeach; ?>
+            <span class="loading-spinner"></span><!-- javascript container -->
+        </nav>
 
         <!-- body-->
         <div id="wrapper">

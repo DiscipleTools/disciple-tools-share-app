@@ -1,8 +1,47 @@
 body {
     background-color: white !important;
 }
-#offCanvasLeft ul {
-    list-style-type: none;
+/* view switcher (Share / My Map) */
+.share-app-tabs {
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+    margin: 0.75rem auto 0;
+    padding: 0.25rem;
+    width: fit-content;
+    max-width: calc(100% - 1.5rem);
+    border-radius: 999px;
+    background: #eef1f4;
+}
+.share-app-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.5rem;
+    padding: 0.375rem 1.125rem;
+    border-radius: 999px;
+    color: #4a4a4a;
+    font-weight: 600;
+    text-decoration: none;
+}
+.share-app-tab:hover,
+.share-app-tab:focus-visible {
+    background: rgba(63, 114, 155, 0.12);
+    color: #3f729b;
+}
+.share-app-tab[aria-current="page"] {
+    background: #3f729b;
+    color: #fff;
+}
+.share-app-tab .mdi {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+.share-app-tabs .loading-spinner {
+    position: absolute;
+    inset-inline-start: calc(100% + 0.5rem);
+    top: 50%;
+    margin-top: -0.625rem;
 }
 .link {
     cursor: pointer;
