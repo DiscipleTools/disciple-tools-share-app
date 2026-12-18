@@ -80,8 +80,6 @@ class DT_Share_Magic_Link extends DT_Magic_Url_Base
         $allowed_js[] = 'share-app-'.$this->type;
         $allowed_js[] = 'jquery-touch-punch';
         $allowed_js[] = 'mapbox-gl';
-        $allowed_js[] = 'mapbox-cookie';
-        $allowed_js[] = 'jquery-cookie';
 
         return $allowed_js;
     }
@@ -93,8 +91,6 @@ class DT_Share_Magic_Link extends DT_Magic_Url_Base
     }
 
     public function scripts() {
-        wp_enqueue_script( 'jquery-cookie', 'https://cdn.jsdelivr.net/npm/js-cookie@rc/dist/js.cookie.min.js', [ 'jquery' ], '3.0.0' );
-        wp_enqueue_script( 'mapbox-cookie', trailingslashit( get_stylesheet_directory_uri() ) . 'dt-mapping/geocode-api/mapbox-cookie.js', [ 'jquery', 'jquery-cookie' ], '3.0.0' );
         wp_register_script( 'jquery-touch-punch', '/wp-includes/js/jquery/jquery.ui.touch-punch.js' ); // @phpcs:ignore
         wp_enqueue_script( 'share-app-'.$this->type, trailingslashit( plugin_dir_url( __FILE__ ) ) . $this->js_file_name, [
             'jquery',
